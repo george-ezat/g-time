@@ -4,6 +4,7 @@ import Clutter from "gi://Clutter";
 import * as Main from "resource:///org/gnome/shell/ui/main.js";
 import * as MessageTray from "resource:///org/gnome/shell/ui/messageTray.js";
 import { gettext as _ } from "resource:///org/gnome/shell/extensions/extension.js";
+import { createVerticalBox } from "./compat.js";
 import {
   MAX_HOURS,
   MAX_MINUTES_OR_SECONDS,
@@ -93,8 +94,7 @@ export class Timer {
   }
 
   _buildUi() {
-    const container = new St.BoxLayout({
-      vertical: true,
+    const container = createVerticalBox({
       x_expand: true,
       y_expand: true,
     });
@@ -102,8 +102,7 @@ export class Timer {
     // =========================================================================
     // 1. SETUP VIEW (Quick Start + Picker Columns + Bottom Start/Reset)
     // =========================================================================
-    this._setupView = new St.BoxLayout({
-      vertical: true,
+    this._setupView = createVerticalBox({
       x_expand: true,
       y_expand: true,
       reactive: true,
@@ -124,8 +123,7 @@ export class Timer {
       }),
     );
 
-    const quickGrid = new St.BoxLayout({
-      vertical: true,
+    const quickGrid = createVerticalBox({
       style_class: "gtime-quick-grid",
       x_expand: true,
     });
@@ -237,8 +235,7 @@ export class Timer {
     // =========================================================================
     // 2. ACTIVE RUNNING/PAUSED VIEW (Circular Dial with Time & Controls Inside)
     // =========================================================================
-    this._runningView = new St.BoxLayout({
-      vertical: true,
+    this._runningView = createVerticalBox({
       x_expand: true,
       y_expand: true,
       x_align: Clutter.ActorAlign.CENTER,
@@ -263,8 +260,7 @@ export class Timer {
     });
     this._circleCanvas.connect("repaint", (area) => this._drawCircle(area));
 
-    const innerContent = new St.BoxLayout({
-      vertical: true,
+    const innerContent = createVerticalBox({
       style_class: "gtime-circle-inner",
       x_expand: true,
       y_expand: true,
@@ -395,8 +391,7 @@ export class Timer {
   }
 
   _buildColumn(type) {
-    const column = new St.BoxLayout({
-      vertical: true,
+    const column = createVerticalBox({
       style_class: "gtime-time-column",
       x_expand: false,
       y_align: Clutter.ActorAlign.CENTER,

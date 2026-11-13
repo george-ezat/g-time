@@ -4,6 +4,7 @@ import Clutter from "gi://Clutter";
 import * as Main from "resource:///org/gnome/shell/ui/main.js";
 import * as MessageTray from "resource:///org/gnome/shell/ui/messageTray.js";
 import { gettext as _ } from "resource:///org/gnome/shell/extensions/extension.js";
+import { createVerticalBox } from "./compat.js";
 
 export class Reminder {
   constructor(indicator) {
@@ -90,14 +91,12 @@ export class Reminder {
   }
 
   _buildUi() {
-    this._reminderContainerBox = new St.BoxLayout({
-      vertical: true,
+    this._reminderContainerBox = createVerticalBox({
       x_expand: true,
       y_expand: true,
     });
 
-    this._reminderViews = new St.BoxLayout({
-      vertical: true,
+    this._reminderViews = createVerticalBox({
       x_expand: true,
       y_expand: true,
     });
@@ -177,8 +176,7 @@ export class Reminder {
   }
 
   _buildReminderList() {
-    const listContainer = new St.BoxLayout({
-      vertical: true,
+    const listContainer = createVerticalBox({
       x_expand: true,
       y_expand: true,
       style_class: "gtime-reminder-list-container",
@@ -192,8 +190,7 @@ export class Reminder {
     });
     scroll.set_policy(St.PolicyType.NEVER, St.PolicyType.EXTERNAL);
 
-    const content = new St.BoxLayout({
-      vertical: true,
+    const content = createVerticalBox({
       x_expand: true,
       style_class: "gtime-reminder-list",
     });
@@ -215,8 +212,7 @@ export class Reminder {
     } else {
       for (let i = 0; i < this.reminders.length; i++) {
         let rm = this.reminders[i];
-        let card = new St.BoxLayout({
-          vertical: true,
+        let card = createVerticalBox({
           style_class: rm.triggered
             ? "gtime-reminder-card-triggered"
             : "gtime-reminder-card",
@@ -230,7 +226,7 @@ export class Reminder {
           y_align: Clutter.ActorAlign.CENTER,
         });
 
-        let titleBox = new St.BoxLayout({ vertical: true, x_expand: true });
+        let titleBox = createVerticalBox({ x_expand: true });
         let titleText = rm.title || _("Reminder");
         let title = new St.Label({
           text: titleText,
@@ -438,8 +434,7 @@ export class Reminder {
   }
 
   _buildReminderAddForm() {
-    const form = new St.BoxLayout({
-      vertical: true,
+    const form = createVerticalBox({
       x_expand: true,
       y_expand: true,
       reactive: true,
@@ -601,8 +596,7 @@ export class Reminder {
       if (syncTimeDisplay) syncTimeDisplay(true);
     };
 
-    const quickGrid = new St.BoxLayout({
-      vertical: true,
+    const quickGrid = createVerticalBox({
       style_class: "gtime-quick-grid",
       y_align: Clutter.ActorAlign.CENTER,
     });
@@ -816,8 +810,7 @@ export class Reminder {
     };
 
     const createTimeCol = (type) => {
-      const col = new St.BoxLayout({
-        vertical: true,
+      const col = createVerticalBox({
         style_class: "gtime-time-column",
         x_expand: false,
         y_align: Clutter.ActorAlign.CENTER,
@@ -1012,8 +1005,7 @@ export class Reminder {
     pickerRow.add_child(colon);
     pickerRow.add_child(minCol);
 
-    const timeBlockContainer = new St.BoxLayout({
-      vertical: true,
+    const timeBlockContainer = createVerticalBox({
       x_expand: false,
       y_align: Clutter.ActorAlign.CENTER,
     });
@@ -1022,8 +1014,7 @@ export class Reminder {
 
     form.add_child(titleEntry);
 
-    const dateTimeContainer = new St.BoxLayout({
-      vertical: true,
+    const dateTimeContainer = createVerticalBox({
       x_expand: true,
     });
 
