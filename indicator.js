@@ -17,6 +17,7 @@
  */
 
 import GLib from "gi://GLib";
+import Gio from "gi://Gio";
 import GObject from "gi://GObject";
 import St from "gi://St";
 import Clutter from "gi://Clutter";
@@ -34,6 +35,16 @@ import {
   WARNING_SECONDS_THRESHOLD,
   CRITICAL_SECONDS_THRESHOLD,
 } from "./constants.js";
+
+// Used only when the user's icon theme lacks the named icon.
+const bundledIcon = (name) =>
+  new Gio.FileIcon({
+    file: Gio.File.new_for_uri(import.meta.url)
+      .get_parent()
+      .resolve_relative_path(`icons/${name}.svg`),
+  });
+const TIMER_ICON = bundledIcon("gtime-hourglass-symbolic");
+const STOPWATCH_ICON = bundledIcon("gtime-stopwatch-symbolic");
 
 export const Indicator = GObject.registerClass(
   class Indicator extends PanelMenu.Button {
@@ -60,6 +71,7 @@ export const Indicator = GObject.registerClass(
       });
       this._timerIcon = new St.Icon({
         icon_name: "hourglass-symbolic",
+        fallback_gicon: TIMER_ICON,
         style_class: "system-status-icon",
       });
       this._timerLabel = new St.Label({
@@ -78,6 +90,7 @@ export const Indicator = GObject.registerClass(
       });
       this._stopwatchIcon = new St.Icon({
         icon_name: "timer-symbolic",
+        fallback_gicon: STOPWATCH_ICON,
         style_class: "system-status-icon",
       });
       this._stopwatchLabel = new St.Label({
@@ -312,13 +325,18 @@ export const Indicator = GObject.registerClass(
           can_focus: true,
           child: new St.Icon({
             icon_name: "hourglass-symbolic",
+            fallback_gicon: TIMER_ICON,
             icon_size: 16,
           }),
         }),
         stopwatch: new St.Button({
           style_class: "gtime-icon-tab",
           can_focus: true,
-          child: new St.Icon({ icon_name: "timer-symbolic", icon_size: 16 }),
+          child: new St.Icon({
+            icon_name: "timer-symbolic",
+            fallback_gicon: STOPWATCH_ICON,
+            icon_size: 16,
+          }),
         }),
         reminder: new St.Button({
           style_class: "gtime-icon-tab",
