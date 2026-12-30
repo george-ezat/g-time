@@ -25,6 +25,7 @@ import { gettext as _ } from "resource:///org/gnome/shell/extensions/extension.j
 import * as PanelMenu from "resource:///org/gnome/shell/ui/panelMenu.js";
 import * as PopupMenu from "resource:///org/gnome/shell/ui/popupMenu.js";
 
+import { createVerticalBox } from "./compat.js";
 import { TimeStorage } from "./storage.js";
 import { Timer } from "./timer.js";
 import { Stopwatch } from "./stopwatch.js";
@@ -241,8 +242,7 @@ export const Indicator = GObject.registerClass(
         can_focus: false,
       });
 
-      const container = new St.BoxLayout({
-        vertical: true,
+      const container = createVerticalBox({
         style_class: "gtime-container",
       });
 
@@ -251,8 +251,7 @@ export const Indicator = GObject.registerClass(
         x_expand: true,
       });
 
-      const sectionHeader = new St.BoxLayout({
-        vertical: true,
+      const sectionHeader = createVerticalBox({
         style_class: "gtime-section-header",
         x_expand: true,
       });
@@ -286,8 +285,7 @@ export const Indicator = GObject.registerClass(
       this._stopwatchContainer.visible = false;
       this._reminderContainer.visible = false;
 
-      this._contentBox = new St.BoxLayout({
-        vertical: true,
+      this._contentBox = createVerticalBox({
         x_expand: true,
         y_expand: true,
       });

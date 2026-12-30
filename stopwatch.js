@@ -2,6 +2,7 @@ import GLib from "gi://GLib";
 import St from "gi://St";
 import Clutter from "gi://Clutter";
 import { gettext as _ } from "resource:///org/gnome/shell/extensions/extension.js";
+import { createVerticalBox } from "./compat.js";
 
 const CIRCLE_SIZE = 250;
 const STROKE_WIDTH = 8;
@@ -54,8 +55,7 @@ export class Stopwatch {
   }
 
   _buildUi() {
-    const container = new St.BoxLayout({
-      vertical: true,
+    const container = createVerticalBox({
       x_expand: true,
       y_expand: true,
       x_align: Clutter.ActorAlign.CENTER,
@@ -79,8 +79,7 @@ export class Stopwatch {
     });
     this._circleCanvas.connect("repaint", (area) => this._drawCircle(area));
 
-    const innerContent = new St.BoxLayout({
-      vertical: true,
+    const innerContent = createVerticalBox({
       style_class: "gtime-circle-inner",
       x_expand: true,
       y_expand: true,
