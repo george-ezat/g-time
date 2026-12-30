@@ -1181,7 +1181,7 @@ export class Reminder {
             changed = true;
 
             try {
-              const source = MessageTray.getSystemNotifyingSource();
+              const source = MessageTray.getSystemSource();
               const notification = new MessageTray.Notification({
                 source,
                 title: _("Reminder: ") + rm.title,

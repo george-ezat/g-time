@@ -814,7 +814,7 @@ export class Timer {
     this._indicator.queueSave();
 
     try {
-      const source = MessageTray.getSystemNotifyingSource();
+      const source = MessageTray.getSystemSource();
       const notification = new MessageTray.Notification({
         source,
         title: _("Timer Complete"),
